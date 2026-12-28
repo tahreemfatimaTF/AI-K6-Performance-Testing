@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Performance Dashboard</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    margin: 0;
+    padding: 35px;
+}
+main { max-width: 1200px; margin: auto; }
+header {
+    background: linear-gradient(135deg,#1e293b,#164e63);
+    padding: 35px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+h1 { margin: 0; color: white; }
+h2 { color: #67e8f9; }
+.subtitle { color: #94a3b8; }
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 20px;
+}
+.card, section {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 20px #0003;
+}
+.card strong {
+    display: block;
+    font-size: 34px;
+    color: #2dd4bf;
+    margin-top: 12px;
+}
+section { margin-top: 25px; overflow-x: auto; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #334155;
+}
+th { background: #0f172a; color: #94a3b8; }
+.pass { color: #4ade80; font-weight: bold; }
+.fail { color: #fb7185; font-weight: bold; }
+.track {
+    background: #334155;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.bar {
+    height: 22px;
+    background: linear-gradient(90deg,#0891b2,#2dd4bf);
+    border-radius: 8px;
+}
+.chart { margin: 20px 0; }
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: inherit;
+    line-height: 1.8;
+}
+footer {
+    text-align: center;
+    color: #94a3b8;
+    padding: 25px;
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>AI-Powered Performance Dashboard</h1>
+<p>Advanced K6 Performance Testing</p>
+<p class="subtitle">Prepared by Tahreem Fatima |
+Powered by gemma3:4b</p>
+</header>
+
+<div class="cards">
+    <div class="card">Tests Passed
+        <strong>3/3</strong>
+    </div>
+    <div class="card">Total Iterations
+        <strong>449</strong>
+    </div>
+    <div class="card">AI Model
+        <strong>Gemma 3</strong>
+    </div>
+</div>
+
+<section>
+<h2>Performance Results</h2>
+<table>
+<tr>
+<th>Test</th><th>Average</th><th>P95</th>
+<th>Error Rate</th><th>Status</th>
+</tr>
+
+<tr>
+    <td>Stress Testing</td>
+    <td>234.36 ms</td>
+    <td>275.35 ms</td>
+    <td>0.00%</td>
+    <td class="pass">
+        PASS
+    </td>
+</tr>
+<tr>
+    <td>Spike Testing</td>
+    <td>241.87 ms</td>
+    <td>301.46 ms</td>
+    <td>0.00%</td>
+    <td class="pass">
+        PASS
+    </td>
+</tr>
+<tr>
+    <td>Multiple Scenarios</td>
+    <td>249.41 ms</td>
+    <td>317.08 ms</td>
+    <td>0.00%</td>
+    <td class="pass">
+        PASS
+    </td>
+</tr>
+</table>
+</section>
+
+<section>
+<h2>P95 Response Time Comparison</h2>
+
+<div class="chart">
+    <p>Stress Testing — 275.35 ms</p>
+    <div class="track">
+        <div class="bar"
+        style="width:86.84085207667532%"></div>
+    </div>
+</div>
+<div class="chart">
+    <p>Spike Testing — 301.46 ms</p>
+    <div class="track">
+        <div class="bar"
+        style="width:95.07382971444457%"></div>
+    </div>
+</div>
+<div class="chart">
+    <p>Multiple Scenarios — 317.08 ms</p>
+    <div class="track">
+        <div class="bar"
+        style="width:100%"></div>
+    </div>
+</div>
+</section>
+
+<section>
+<h2>Threshold Validation</h2>
+<table>
+<tr>
+<th>Test</th><th>Metric</th><th>Threshold</th><th>Status</th>
+</tr>
+
+    <tr>
+        <td>Stress Testing</td>
+        <td>checks</td>
+        <td>rate&gt;0.95</td>
+        <td class="pass">
+            PASS
+        </td>
+    </tr>
+    <tr>
+        <td>Stress Testing</td>
+        <td>http_req_failed</td>
+        <td>rate&lt;0.05</td>
+        <td class="pass">
+            PASS
+        </td>
+    </tr>
+    <tr>
+        <td>Stress Testing</td>
+        <td>custom_error_rate</td>
+        <td>rate&lt;0.05</td>
+        <td class="pass">
+            PASS
+        </td>
+    </tr>
+    <tr>
+        <td>Stress Testing</td>
+        <td>http_req_duration</td>
+        <td>p(95)&lt;1500</td>
+        <td class="pass">
+            PASS
+        </td>
+    </tr>
+    <tr>
+        <td>Spike Testing</td>
+        <td>http_req_duration</td>
+        <td>p(95)&lt;2000</td>
+        <td class="pass">
+            PASS
+        </td>
+    </tr>
+    <tr>
+        <td>Spike Testing</td>
+        <td>checks</td>
+        <td>rate&gt;0.95</td>
+        <td class="pass">
+            PASS
+        </td>
+    </tr>
+    <tr>
+        <td>Spike Testing</td>
+        <td>spike_error_rate</td>
+        <td>rate&lt;0.05</td>
+        <td class="pass">
+            PASS
+        </td>
+    </tr>
+    <tr>
+        <td>Spike Testing</td>
+        <td>http_req_failed</td>
+        <td>rate&lt;0.05</td>
+        <td class="pass">
+            PASS
+        </td>
+    </tr>
+    <tr>
+        <td>Multiple Scenarios</td>
+        <td>news_response_time</td>
+        <td>p(95)&lt;1500</td>
+        <td class="pass">
+            PASS
+        </td>
+    </tr>
+    <tr>
+        <td>Multiple Scenarios</td>
+        <td>business_error_rate</td>
+        <td>rate&lt;0.05</td>
+        <td class="pass">
+            PASS
+        </td>
+    </tr>
+    <tr>
+        <td>Multiple Scenarios</td>
+        <td>http_req_duration</td>
+        <td>p(95)&lt;1500</td>
+        <td class="pass">
+            PASS
+        </td>
+    </tr>
+    <tr>
+        <td>Multiple Scenarios</td>
+        <td>checks</td>
+        <td>rate&gt;0.95</td>
+        <td class="pass">
+            PASS
+        </td>
+    </tr>
+    <tr>
+        <td>Multiple Scenarios</td>
+        <td>http_req_failed</td>
+        <td>rate&lt;0.05</td>
+        <td class="pass">
+            PASS
+        </td>
+    </tr>
+    <tr>
+        <td>Multiple Scenarios</td>
+        <td>homepage_response_time</td>
+        <td>p(95)&lt;1500</td>
+        <td class="pass">
+            PASS
+        </td>
+    </tr>
+</table>
+</section>
+
+<section>
+<h2>AI Performance Analysis & Recommendations</h2>
+<p class="subtitle">
+Generated by a local AI model. Findings require QA review.
+</p>
+<pre>## K6 Test Results Analysis – Demo Test Suite
+
+**Date:** October 26, 2023
+**Prepared by:** Senior Performance QA Engineer
+
+**1. Executive Summary**
+
+This report analyzes K6 test results from a small-scale demo test suite encompassing Stress, Spike, and Multiple Scenarios tests. Overall, all tests passed their defined thresholds, indicating a baseline level of performance. However, due to the limited scope and nature of these tests, definitive conclusions about system stability or scalability cannot be drawn. These results should be considered preliminary and require further investigation with a more comprehensive test strategy.
+
+**2. Stress vs Spike vs Scenario Comparison**
+
+| Test Type       | Average Response Time (ms) | P95 Response Time (ms) | Max Response Time (ms) | Key Observations                               |
+|-----------------|----------------------------|-------------------------|------------------------|-------------------------------------------------|
+| Stress Testing  | 234.355                      | 275.351                  | 390.984                 | Relatively stable, but high average response time. |
+| Spike Testing   | 241.870                      | 301.456                  | 663.928                 | Response times increased significantly during the spike. |
+| Multiple Scenarios | 249.409                      | 317.075                  | 462.542                 | Performance generally consistent across scenarios. |
+
+**3. Threshold Pass/Fail Analysis**
+
+All tests passed their defined thresholds. Specifically:
+
+*   **Rate &gt; 0.95:** Passed across all tests, indicating a high level of success.
+*   **HTTP Req Failed Rate &lt; 0.05:** Passed across all tests, demonstrating low error rates.
+*   **Custom Error Rate &lt; 0.05:** Passed across all tests, confirming minimal issues.
+*   **HTTP Req Duration P(95) &lt; 1500ms:** Passed across all tests, indicating acceptable response times for 95% of requests.
+
+**4. Potential Performance Bottlenecks**
+
+Based solely on these metrics, it's difficult to pinpoint specific bottlenecks. However, the significantly higher maximum response times observed during Spike Testing suggest potential resource contention or increased processing load during periods of high demand.  The high average response times in the Stress test could also indicate a potential limit in the system's ability to handle sustained load.
+
+**5. Performance Risks**
+
+*   **Spike Sensitivity:** The system appears sensitive to sudden increases in traffic (Spike Testing).
+*   **Sustained Load Capacity:** The average response times in the Stress test may indicate a limitation in the system's ability to handle sustained load.
+*   **Lack of Granular Data:** The limited number of requests and iterations makes it difficult to identify patterns or correlations that could reveal underlying performance issues.
+
+**6. Prioritized Improvement Recommendations**
+
+1.  **Increase Test Scale:** Expand the number of requests and iterations in all tests to better simulate real-world traffic patterns.
+2.  **Introduce Load Variation:** Implement more sophisticated load testing scenarios, including gradual increases and decreases in traffic volume, to assess the system’s behavior under varying conditions.
+3.  **Monitor System Resources:**  Simultaneously monitor system resource utilization (CPU, memory, network I/O) during testing to identify potential bottlenecks.
+4.  **Analyze Error Logs:**  Examine application error logs for any patterns or anomalies that may correlate with performance issues.
+
+**7. Final Performance Assessment**
+
+These K6 test results provide a preliminary indication of the system's performance under specific load conditions. While all tests passed their thresholds, the high average response times and the system’s sensitivity to spikes warrant further investigation.  **These are short, small-scale demo tests and should not be considered a definitive performance assessment.**  A more comprehensive testing strategy, incorporating larger test scales, varied load patterns, and resource monitoring, is crucial for a thorough understanding of the system’s performance characteristics.
+</pre>
+</section>
+
+<footer>
+Generated: 2026-12-28T11:29:57.720Z<br>
+Short, small-scale demonstration tests.
+Not a production capacity certification.
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,227 @@
+{
+  "generatedAt": "2026-12-28T11:29:57.720Z",
+  "aiModel": "gemma3:4b",
+  "results": [
+    {
+      "test": "Stress Testing",
+      "average_ms": 234.35530365853663,
+      "p95_ms": 275.351435,
+      "maximum_ms": 390.9846,
+      "error_rate": 0,
+      "requests": 410,
+      "iterations": 205,
+      "custom_metrics": {
+        "custom_error_rate": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "passes": 0,
+            "fails": 205,
+            "rate": 0
+          },
+          "thresholds": {
+            "rate<0.05": {
+              "ok": true
+            }
+          }
+        },
+        "custom_response_time": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(90)": 241.18958,
+            "p(95)": 257.14583999999996,
+            "avg": 233.7194248780488,
+            "min": 216.1531,
+            "med": 228.9477,
+            "max": 379.2473
+          }
+        }
+      },
+      "thresholds": [
+        {
+          "metric": "checks",
+          "rule": "rate>0.95",
+          "passed": true
+        },
+        {
+          "metric": "http_req_failed",
+          "rule": "rate<0.05",
+          "passed": true
+        },
+        {
+          "metric": "custom_error_rate",
+          "rule": "rate<0.05",
+          "passed": true
+        },
+        {
+          "metric": "http_req_duration",
+          "rule": "p(95)<1500",
+          "passed": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "test": "Spike Testing",
+      "average_ms": 241.87048849206332,
+      "p95_ms": 301.45622499999996,
+      "maximum_ms": 663.9286,
+      "error_rate": 0,
+      "requests": 252,
+      "iterations": 126,
+      "custom_metrics": {
+        "spike_error_rate": {
+          "thresholds": {
+            "rate<0.05": {
+              "ok": true
+            }
+          },
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "fails": 126,
+            "rate": 0,
+            "passes": 0
+          }
+        },
+        "spike_response_time": {
+          "values": {
+            "avg": 237.0005912698412,
+            "min": 220.9646,
+            "med": 228.56495,
+            "max": 592.9043,
+            "p(90)": 240.1282,
+            "p(95)": 290.08247500000004
+          },
+          "type": "trend",
+          "contains": "time"
+        }
+      },
+      "thresholds": [
+        {
+          "metric": "http_req_duration",
+          "rule": "p(95)<2000",
+          "passed": true
+        },
+        {
+          "metric": "checks",
+          "rule": "rate>0.95",
+          "passed": true
+        },
+        {
+          "metric": "spike_error_rate",
+          "rule": "rate<0.05",
+          "passed": true
+        },
+        {
+          "metric": "http_req_failed",
+          "rule": "rate<0.05",
+          "passed": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "test": "Multiple Scenarios",
+      "average_ms": 249.40981144067803,
+      "p95_ms": 317.075925,
+      "maximum_ms": 462.5429,
+      "error_rate": 0,
+      "requests": 236,
+      "iterations": 118,
+      "custom_metrics": {
+        "successful_requests": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 118,
+            "rate": 3.618025809131919
+          }
+        },
+        "news_response_time": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "avg": 242.1193344827586,
+            "min": 222.242,
+            "med": 228.46314999999998,
+            "max": 410.0847,
+            "p(90)": 282.68799,
+            "p(95)": 289.24849
+          },
+          "thresholds": {
+            "p(95)<1500": {
+              "ok": true
+            }
+          }
+        },
+        "business_error_rate": {
+          "thresholds": {
+            "rate<0.05": {
+              "ok": true
+            }
+          },
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 118
+          }
+        },
+        "homepage_response_time": {
+          "values": {
+            "p(95)": 364.2887,
+            "avg": 261.6373183333333,
+            "min": 222.4974,
+            "med": 233.47285,
+            "max": 462.5429,
+            "p(90)": 316.3545
+          },
+          "thresholds": {
+            "p(95)<1500": {
+              "ok": true
+            }
+          },
+          "type": "trend",
+          "contains": "time"
+        }
+      },
+      "thresholds": [
+        {
+          "metric": "news_response_time",
+          "rule": "p(95)<1500",
+          "passed": true
+        },
+        {
+          "metric": "business_error_rate",
+          "rule": "rate<0.05",
+          "passed": true
+        },
+        {
+          "metric": "http_req_duration",
+          "rule": "p(95)<1500",
+          "passed": true
+        },
+        {
+          "metric": "checks",
+          "rule": "rate>0.95",
+          "passed": true
+        },
+        {
+          "metric": "http_req_failed",
+          "rule": "rate<0.05",
+          "passed": true
+        },
+        {
+          "metric": "homepage_response_time",
+          "rule": "p(95)<1500",
+          "passed": true
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "aiAnalysis": "## K6 Test Results Analysis – Demo Test Suite\n\n**Date:** October 26, 2023\n**Prepared by:** Senior Performance QA Engineer\n\n**1. Executive Summary**\n\nThis report analyzes K6 test results from a small-scale demo test suite encompassing Stress, Spike, and Multiple Scenarios tests. Overall, all tests passed their defined thresholds, indicating a baseline level of performance. However, due to the limited scope and nature of these tests, definitive conclusions about system stability or scalability cannot be drawn. These results should be considered preliminary and require further investigation with a more comprehensive test strategy.\n\n**2. Stress vs Spike vs Scenario Comparison**\n\n| Test Type       | Average Response Time (ms) | P95 Response Time (ms) | Max Response Time (ms) | Key Observations                               |\n|-----------------|----------------------------|-------------------------|------------------------|-------------------------------------------------|\n| Stress Testing  | 234.355                      | 275.351                  | 390.984                 | Relatively stable, but high average response time. |\n| Spike Testing   | 241.870                      | 301.456                  | 663.928                 | Response times increased significantly during the spike. |\n| Multiple Scenarios | 249.409                      | 317.075                  | 462.542                 | Performance generally consistent across scenarios. |\n\n**3. Threshold Pass/Fail Analysis**\n\nAll tests passed their defined thresholds. Specifically:\n\n*   **Rate > 0.95:** Passed across all tests, indicating a high level of success.\n*   **HTTP Req Failed Rate < 0.05:** Passed across all tests, demonstrating low error rates.\n*   **Custom Error Rate < 0.05:** Passed across all tests, confirming minimal issues.\n*   **HTTP Req Duration P(95) < 1500ms:** Passed across all tests, indicating acceptable response times for 95% of requests.\n\n**4. Potential Performance Bottlenecks**\n\nBased solely on these metrics, it's difficult to pinpoint specific bottlenecks. However, the significantly higher maximum response times observed during Spike Testing suggest potential resource contention or increased processing load during periods of high demand.  The high average response times in the Stress test could also indicate a potential limit in the system's ability to handle sustained load.\n\n**5. Performance Risks**\n\n*   **Spike Sensitivity:** The system appears sensitive to sudden increases in traffic (Spike Testing).\n*   **Sustained Load Capacity:** The average response times in the Stress test may indicate a limitation in the system's ability to handle sustained load.\n*   **Lack of Granular Data:** The limited number of requests and iterations makes it difficult to identify patterns or correlations that could reveal underlying performance issues.\n\n**6. Prioritized Improvement Recommendations**\n\n1.  **Increase Test Scale:** Expand the number of requests and iterations in all tests to better simulate real-world traffic patterns.\n2.  **Introduce Load Variation:** Implement more sophisticated load testing scenarios, including gradual increases and decreases in traffic volume, to assess the system’s behavior under varying conditions.\n3.  **Monitor System Resources:**  Simultaneously monitor system resource utilization (CPU, memory, network I/O) during testing to identify potential bottlenecks.\n4.  **Analyze Error Logs:**  Examine application error logs for any patterns or anomalies that may correlate with performance issues.\n\n**7. Final Performance Assessment**\n\nThese K6 test results provide a preliminary indication of the system's performance under specific load conditions. While all tests passed their thresholds, the high average response times and the system’s sensitivity to spikes warrant further investigation.  **These are short, small-scale demo tests and should not be considered a definitive performance assessment.**  A more comprehensive testing strategy, incorporating larger test scales, varied load patterns, and resource monitoring, is crucial for a thorough understanding of the system’s performance characteristics.\n"
+}
